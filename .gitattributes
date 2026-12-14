@@ -1,0 +1,34 @@
+# Line endings: text files are stored with LF in the repository and checked out
+# in the platform's native style (CRLF on Windows, LF elsewhere). This is a
+# Windows-first .NET codebase, so it doesn't force LF on checkout: a C# multi-line
+# string literal takes its line breaks from the source file, and forcing LF would
+# change those strings in a Windows build.
+* text=auto
+
+# Windows batch files run under cmd.exe, which misreads LF endings (labels, goto,
+# blocks). Git stores them with LF and always checks them out with CRLF, on every
+# platform, so a batch file committed with LF still works.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary, even when the text heuristic would guess otherwise.
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.bmp   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.zip   binary
+*.gz    binary
+*.dll   binary
+*.exe   binary
+*.res   binary
+*.msix  binary
+*.nupkg binary
+*.snk   binary
+*.pfx   binary
