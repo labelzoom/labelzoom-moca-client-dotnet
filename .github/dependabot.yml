@@ -10,6 +10,9 @@ updates:
     directory: "/src/"
     schedule:
       interval: "weekly"
+      day: "saturday"
+      time: "02:00"
+      timezone: "America/Chicago"
     labels:
       - "dependencies"
       - "nuget"
@@ -19,6 +22,9 @@ updates:
     directory: "/.github/workflows/"
     schedule:
       interval: "weekly"
+      day: "saturday"
+      time: "02:00"
+      timezone: "America/Chicago"
     labels:
       - "dependencies"
       - "github-actions"
